@@ -571,6 +571,51 @@
             </a>
           </div>
         </div>
+        <!-- Sơ đồ vị trí gặp mặt trong khuôn viên trường -->
+        <div
+          class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-gold-300/40 text-center reveal"
+        >
+          <div class="mb-5">
+            <p class="font-script text-2xl sm:text-3xl text-gold-600 mb-1">
+              Sơ đồ hướng dẫn
+            </p>
+            <h3
+              class="font-serif text-xl sm:text-2xl font-bold text-navy-900 mb-2"
+            >
+              Vị Trí Gặp Mặt Tại HCMUTE
+            </h3>
+            <p class="text-sm text-navy-700/80 max-w-xl mx-auto">
+              Từ <strong>Cổng Chính</strong> (01 Võ Văn Ngân), bạn đi thẳng theo
+              đường mũi tên màu đỏ vào bên trong, đi qua khu vực Nhà Thi Đấu sẽ
+              thấy điểm hẹn được đánh dấu
+              <span class="font-bold text-rose-600">"Here"</span> ngay gần Tòa
+              Nhà Trung Tâm (Khu A) nhé!
+            </p>
+          </div>
+
+          <!-- Khung ảnh sơ đồ (bấm vào để phóng to xem rõ hơn) -->
+          <div
+            class="relative max-w-2xl mx-auto overflow-hidden rounded-2xl border border-gold-300/50 cursor-pointer group"
+            onclick="
+              openLightbox(
+                'map-university.jpg',
+                'Điểm hẹn: Vị trí Here (đi thẳng từ Cổng chính vào, gần Tòa Nhà Trung Tâm / Khu A)',
+              )
+            "
+          >
+            <img
+              src="map-university.jpg"
+              alt="Sơ đồ vị trí gặp mặt tại Đại học Sư phạm Kỹ thuật TP.HCM"
+              class="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+            />
+            <div
+              class="absolute bottom-3 right-3 bg-navy-900/80 text-cream-50 text-xs font-medium px-3 py-1.5 rounded-full backdrop-blur-xs flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-magnifying-glass-plus text-gold-300"></i>
+              <span>Chạm để phóng to</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
