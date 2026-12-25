@@ -533,9 +533,6 @@
               <p class="text-navy-800 font-medium mb-1">
                 Thứ 7, 09 / 01 / 2027
               </p>
-              <p class="text-sm text-navy-700/70 mb-6">
-                (Nhằm ngày 02 tháng Chạp năm Bính Ngọ)
-              </p>
             </div>
           </div>
 
@@ -1365,6 +1362,13 @@
               : `Cảm ơn ${name} đã gửi lời chúc thật ấm áp đến Duyên!`,
           );
         });
+      // ============================================================
+      // TỰ ĐỘNG CUỘN LÊN ĐẦU TRANG KHI TẢI LẠI / MỞ TRANG
+      // ============================================================
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
     </script>
   </body>
 </html>
