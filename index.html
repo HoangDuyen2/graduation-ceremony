@@ -199,23 +199,31 @@
           >
         </a>
         <nav
-          class="hidden md:flex items-center gap-6 text-sm font-medium text-navy-800/80"
+          class="hidden md:flex items-center gap-2 text-sm font-medium text-navy-800/80"
         >
-          <a href="#countdown" class="hover:text-gold-600 transition-colors"
+          <a
+            href="#countdown"
+            class="nav-link px-4 py-1.5 rounded-full hover:text-gold-600 transition-all duration-300"
             >Đếm ngược</a
           >
-          <a href="#details" class="hover:text-gold-600 transition-colors"
+          <a
+            href="#details"
+            class="nav-link px-4 py-1.5 rounded-full hover:text-gold-600 transition-all duration-300"
             >Lịch trình</a
           >
-          <a href="#gallery" class="hover:text-gold-600 transition-colors"
+          <a
+            href="#gallery"
+            class="nav-link px-4 py-1.5 rounded-full hover:text-gold-600 transition-all duration-300"
             >Kỷ niệm</a
           >
-          <a href="#rsvp" class="hover:text-gold-600 transition-colors"
+          <a
+            href="#rsvp"
+            class="nav-link px-4 py-1.5 rounded-full hover:text-gold-600 transition-all duration-300"
             >Xác nhận</a
           >
           <a
             href="#guestbook"
-            class="px-4 py-1.5 rounded-full bg-navy-800 text-cream-50 hover:bg-gold-500 transition-colors"
+            class="nav-link px-4 py-1.5 rounded-full hover:text-gold-600 transition-all duration-300"
             >Sổ lưu bút</a
           >
         </nav>
@@ -1039,6 +1047,44 @@
           );
         }
       });
+
+      // ============================================================
+      // 4B. ACTIVE MENU THEO VỊ TRÍ CUỘN (Scroll Spy)
+      // ============================================================
+      const navLinks = document.querySelectorAll(".nav-link");
+      const sections = document.querySelectorAll(
+        "#countdown, #details, #gallery, #rsvp, #guestbook",
+      );
+
+      const activeClasses = ["bg-navy-800", "text-gold-300", "shadow-sm"];
+      const inactiveClasses = ["hover:text-gold-600"];
+
+      function updateActiveNav() {
+        let currentId = "";
+        const scrollPos = window.scrollY + 180; // Bù trừ chiều cao thanh navbar
+
+        sections.forEach((section) => {
+          const top = section.offsetTop;
+          const height = section.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            currentId = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          const href = link.getAttribute("href").replace("#", "");
+          if (href === currentId) {
+            link.classList.add(...activeClasses);
+            link.classList.remove(...inactiveClasses);
+          } else {
+            link.classList.remove(...activeClasses);
+            link.classList.add(...inactiveClasses);
+          }
+        });
+      }
+
+      window.addEventListener("scroll", updateActiveNav);
+      window.addEventListener("load", updateActiveNav);
 
       // ============================================================
       // 5. LIGHTBOX XEM ẢNH PHÓNG TO
