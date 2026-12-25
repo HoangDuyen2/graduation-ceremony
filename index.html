@@ -216,6 +216,56 @@
           transform: translateX(-50%);
         }
       }
+
+      /* Khung chứa ảnh trượt ngang */
+      .gallery-marquee-wrapper {
+        overflow: hidden;
+        width: 100%;
+        padding: 28px 0 36px; /* Chừa khoảng trống trên dưới để ảnh nghiêng/phóng to không bị cắt */
+        mask-image: linear-gradient(
+          to right,
+          transparent,
+          black 4%,
+          black 96%,
+          transparent
+        );
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent,
+          black 4%,
+          black 96%,
+          transparent
+        );
+      }
+
+      /* Dải ảnh chạy ngang vô tận */
+      .gallery-marquee-track {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        width: max-content;
+        animation: scroll-gallery 35s linear infinite;
+      }
+
+      /* Tạm dừng khi rê chuột vào xem ảnh */
+      .gallery-marquee-wrapper:hover .gallery-marquee-track {
+        animation-play-state: paused;
+      }
+
+      /* Kích thước mỗi thẻ ảnh trong chế độ trượt ngang */
+      .gallery-card-marquee {
+        width: 260px;
+        flex-shrink: 0;
+      }
+
+      @keyframes scroll-gallery {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
     </style>
   </head>
   <body class="antialiased selection:bg-gold-300/40 selection:text-navy-900">
@@ -382,7 +432,7 @@
         <h2
           class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mb-3"
         >
-          Đến Ngày Vui Của Duyên
+          Đến Ngày Tốt Nghiệp Của Duyên
         </h2>
         <p
           class="text-sm sm:text-base text-navy-700/80 mb-10"
@@ -544,124 +594,9 @@
 
         <!-- Bố cục lưới Polaroid nghiêng nhẹ -->
         <div
+          id="gallery-list"
           class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 items-center reveal"
-        >
-          <!-- Ảnh 1 -->
-          <div
-            class="polaroid-card bg-white p-3.5 pb-6 rounded-md shadow-polaroid cursor-pointer -rotate-2"
-            onclick="
-              openLightbox(
-                this.querySelector('img').src,
-                'Ngày tung nón cử nhân – Đánh dấu cột mốc trưởng thành 2026',
-              )
-            "
-          >
-            <div
-              class="overflow-hidden rounded-sm aspect-[4/5] bg-cream-200 mb-4"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'https://placehold.co/600x750/F7EBD7/1B2D42?text=Le+Tot+Nghiep+2026';
-                "
-                alt="Lễ tốt nghiệp"
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <p class="font-script text-xl text-navy-800 text-center">
-              Khoảnh khắc tốt nghiệp
-            </p>
-          </div>
-
-          <!-- Ảnh 2 -->
-          <div
-            class="polaroid-card bg-white p-3.5 pb-6 rounded-md shadow-polaroid cursor-pointer rotate-2 lg:mt-8"
-            onclick="
-              openLightbox(
-                this.querySelector('img').src,
-                'Những buổi học đầy ắp tiếng cười tại giảng đường HCMUTE',
-              )
-            "
-          >
-            <div
-              class="overflow-hidden rounded-sm aspect-[4/5] bg-cream-200 mb-4"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'https://placehold.co/600x750/EEDAB8/1B2D42?text=San+Truong+HCMUTE';
-                "
-                alt="Sân trường thanh xuân"
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <p class="font-script text-xl text-navy-800 text-center">
-              Sân trường đầy nắng
-            </p>
-          </div>
-
-          <!-- Ảnh 3 -->
-          <div
-            class="polaroid-card bg-white p-3.5 pb-6 rounded-md shadow-polaroid cursor-pointer -rotate-1"
-            onclick="
-              openLightbox(
-                this.querySelector('img').src,
-                'Hoa hướng dương rực rỡ – Tương lai tươi sáng đang chờ đón',
-              )
-            "
-          >
-            <div
-              class="overflow-hidden rounded-sm aspect-[4/5] bg-cream-200 mb-4"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=800&q=80"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'https://placehold.co/600x750/E6C987/1B2D42?text=Hoa+Huong+Duong';
-                "
-                alt="Hoa hướng dương"
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <p class="font-script text-xl text-navy-800 text-center">
-              Sắc vàng hướng dương
-            </p>
-          </div>
-
-          <!-- Ảnh 4 -->
-          <div
-            class="polaroid-card bg-white p-3.5 pb-6 rounded-md shadow-polaroid cursor-pointer rotate-3 lg:mt-6"
-            onclick="
-              openLightbox(
-                this.querySelector('img').src,
-                'Cảm ơn những người bạn tuyệt vời đã cùng đi qua 4 năm CNTT',
-              )
-            "
-          >
-            <div
-              class="overflow-hidden rounded-sm aspect-[4/5] bg-cream-200 mb-4"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=800&q=80"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'https://placehold.co/600x750/F7EBD7/1B2D42?text=Hoi+Ban+Than+CNTT';
-                "
-                alt="Bạn bè thanh xuân"
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <p class="font-script text-xl text-navy-800 text-center">
-              Mãi là thanh xuân
-            </p>
-          </div>
-        </div>
+        ></div>
       </div>
     </section>
 
@@ -955,6 +890,7 @@
       window.onload = function () {
         animatePetals();
         renderWishes();
+        renderGallery();
       };
 
       // ============================================================
@@ -1155,7 +1091,107 @@
         document.getElementById("lightbox-modal").classList.add("hidden");
         document.body.style.overflow = "";
       }
+      // ============================================================
+      // 5B. ALBUM ẢNH POLAROID (Tự động chạy ngang nếu > 4 ảnh)
+      // ============================================================
+      const galleryPhotos = [
+        {
+          src: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
+          fallback:
+            "https://placehold.co/600x750/F7EBD7/1B2D42?text=Le+Tot+Nghiep+2026",
+          alt: "Lễ tốt nghiệp",
+          caption: "Khoảnh khắc tốt nghiệp",
+          lightboxCaption:
+            "Ngày tung nón cử nhân – Đánh dấu cột mốc trưởng thành 2026",
+          rotateClass: "-rotate-2",
+        },
+        {
+          src: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80",
+          fallback:
+            "https://placehold.co/600x750/EEDAB8/1B2D42?text=San+Truong+HCMUTE",
+          alt: "Sân trường thanh xuân",
+          caption: "Sân trường đầy nắng",
+          lightboxCaption:
+            "Những buổi học đầy ắp tiếng cười tại giảng đường HCMUTE",
+          rotateClass: "rotate-2 lg:mt-8",
+        },
+        {
+          src: "https://images.unsplash.com/photo-1470509037663-253afd7f0f51?auto=format&fit=crop&w=800&q=80",
+          fallback:
+            "https://placehold.co/600x750/E6C987/1B2D42?text=Hoa+Huong+Duong",
+          alt: "Hoa hướng dương",
+          caption: "Sắc vàng hướng dương",
+          lightboxCaption:
+            "Hoa hướng dương rực rỡ – Tương lai tươi sáng đang chờ đón",
+          rotateClass: "-rotate-1",
+        },
+        {
+          src: "https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=800&q=80",
+          fallback:
+            "https://placehold.co/600x750/F7EBD7/1B2D42?text=Hoi+Ban+Than+CNTT",
+          alt: "Bạn bè thanh xuân",
+          caption: "Mãi là thanh xuân",
+          lightboxCaption:
+            "Cảm ơn những người bạn tuyệt vời đã cùng đi qua 4 năm CNTT",
+          rotateClass: "rotate-3 lg:mt-6",
+        },
+        // Khi muốn thêm ảnh mới, chỉ cần thêm object tương tự vào đây:
+        // {
+        //   src: "link-anh-5.jpg",
+        //   fallback: "https://placehold.co/600x750/F7EBD7/1B2D42?text=Ky+Niem+5",
+        //   alt: "Kỷ niệm 5",
+        //   caption: "Chụp cùng hội bạn",
+        //   lightboxCaption: "Chú thích phóng to cho ảnh thứ 5",
+        //   rotateClass: "-rotate-2",
+        // },
+      ];
 
+      function createPolaroidCard(photo, isMarquee = false) {
+        const extraClass = isMarquee ? "gallery-card-marquee" : "";
+        const safeRotate = isMarquee
+          ? photo.rotateClass.replace(/lg:mt-\d+/g, "")
+          : photo.rotateClass;
+
+        return `
+    <div
+      class="polaroid-card bg-white p-3.5 pb-6 rounded-md shadow-polaroid cursor-pointer ${safeRotate} ${extraClass}"
+      onclick="openLightbox(this.querySelector('img').src, '${photo.lightboxCaption.replace(/'/g, "\\'")}')"
+    >
+      <div class="overflow-hidden rounded-sm aspect-[4/5] bg-cream-200 mb-4">
+        <img
+          src="${photo.src}"
+          onerror="this.onerror=null;this.src='${photo.fallback}';"
+          alt="${photo.alt}"
+          class="w-full h-full object-cover"
+        />
+      </div>
+      <p class="font-script text-xl text-navy-800 text-center">
+        ${photo.caption}
+      </p>
+    </div>
+  `;
+      }
+
+      function renderGallery() {
+        const gallery = document.getElementById("gallery-list");
+        if (!gallery) return;
+
+        if (galleryPhotos.length > 4) {
+          // > 4 ảnh: tự động chạy ngang vô tận
+          gallery.className = "gallery-marquee-wrapper reveal active";
+          const cardsHTML = galleryPhotos
+            .map((photo) => createPolaroidCard(photo, true))
+            .join("");
+          gallery.innerHTML = `<div class="gallery-marquee-track">${cardsHTML}${cardsHTML}</div>`;
+        } else {
+          // <= 4 ảnh: giữ nguyên bố cục lưới 4 cột như ban đầu
+          gallery.className =
+            "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 items-center reveal active";
+          gallery.innerHTML = galleryPhotos
+            .map((photo) => createPolaroidCard(photo, false))
+            .join("");
+        }
+      }
       // ============================================================
       // 6. THÔNG BÁO TÙY CHỈNH (Toast Modal)
       // ============================================================
