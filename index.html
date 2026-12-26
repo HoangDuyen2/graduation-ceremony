@@ -161,12 +161,11 @@
         z-index: 30;
       }
 
-      /* Khung chứa trượt ngang */
+      /* Khung chứa trượt ngang lời chúc */
       .wishes-marquee-wrapper {
         overflow: hidden;
         width: 100%;
         padding: 12px 0;
-        /* Làm mờ nhẹ 2 mép trái/phải cho tinh tế */
         mask-image: linear-gradient(
           to right,
           transparent,
@@ -186,7 +185,7 @@
       /* Dải thẻ chạy ngang vô tận */
       .wishes-marquee-track {
         display: flex;
-        gap: 1.5rem; /* 24px tương ứng gap-6 */
+        gap: 1.5rem;
         width: max-content;
         animation: scroll-wishes 28s linear infinite;
       }
@@ -203,7 +202,6 @@
       }
       @media (min-width: 1024px) {
         .wish-card-marquee {
-          /* Chia đều 3 khung trong container max-w-5xl (~1024px) */
           width: 318px;
         }
       }
@@ -221,7 +219,7 @@
       .gallery-marquee-wrapper {
         overflow: hidden;
         width: 100%;
-        padding: 28px 0 36px; /* Chừa khoảng trống trên dưới để ảnh nghiêng/phóng to không bị cắt */
+        padding: 28px 0 36px;
         mask-image: linear-gradient(
           to right,
           transparent,
@@ -336,12 +334,11 @@
       </div>
     </header>
 
-    <!-- 1. HERO SECTION (Mở đầu ấn tượng như một tấm thiệp/phong bì tinh tế) -->
+    <!-- 1. HERO SECTION -->
     <section
       id="hero"
       class="relative min-h-screen flex items-center justify-center px-4 py-20 sm:py-24 overflow-hidden"
     >
-      <!-- Họa tiết vòng tròn mờ phía sau -->
       <div
         class="absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gold-300/20 blur-3xl pointer-events-none"
       ></div>
@@ -352,7 +349,6 @@
       <div
         class="invitation-frame relative z-10 w-full max-w-3xl mx-auto rounded-3xl shadow-soft border border-gold-400/40 px-6 sm:px-12 py-12 sm:py-16 text-center"
       >
-        <!-- Tiêu đề thư pháp sang trọng -->
         <p class="font-serif italic text-navy-700/80 text-base sm:text-lg mb-2">
           Trân trọng kính mời bạn đến tham dự
         </p>
@@ -362,7 +358,6 @@
           Lễ Tốt Nghiệp
         </h1>
 
-        <!-- Đường kẻ trang trí hoa văn -->
         <div class="flex items-center justify-center gap-3 my-6">
           <div
             class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-gold-400"
@@ -373,7 +368,6 @@
           ></div>
         </div>
 
-        <!-- Tên chủ nhân bữa tiệc nổi bật -->
         <p
           class="text-xs sm:text-sm uppercase tracking-[0.25em] text-navy-700/70 mb-2"
         >
@@ -391,7 +385,6 @@
           >
         </p>
 
-        <!-- Lời mời ngắn gọn, ấm áp -->
         <p
           class="max-w-xl mx-auto text-sm sm:text-base text-navy-800/80 leading-relaxed mb-9 italic font-serif"
         >
@@ -400,7 +393,6 @@
           trong cột mốc trưởng thành này của Duyên."
         </p>
 
-        <!-- Nút bấm mở thiệp / cuộn mượt -->
         <div
           class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
         >
@@ -423,7 +415,7 @@
       </div>
     </section>
 
-    <!-- 2. ĐỒNG HỒ ĐẾM NGƯỢC (Countdown Timer) -->
+    <!-- 2. ĐỒNG HỒ ĐẾM NGƯỢC -->
     <section id="countdown" class="py-16 sm:py-20 px-4">
       <div class="max-w-4xl mx-auto text-center reveal">
         <p class="font-script text-3xl sm:text-4xl text-gold-600 mb-2">
@@ -500,7 +492,7 @@
       </div>
     </section>
 
-    <!-- 3. THÔNG TIN CHI TIẾT SỰ KIỆN & TIMELINE -->
+    <!-- 3. THÔNG TIN CHI TIẾT SỰ KIỆN & SƠ ĐỒ -->
     <section
       id="details"
       class="py-16 sm:py-24 px-4 bg-cream-50/70 border-y border-gold-300/30"
@@ -568,6 +560,7 @@
             </a>
           </div>
         </div>
+
         <!-- Sơ đồ vị trí gặp mặt trong khuôn viên trường -->
         <div
           class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-gold-300/40 text-center reveal"
@@ -590,7 +583,6 @@
             </p>
           </div>
 
-          <!-- Khung ảnh sơ đồ (bấm vào để phóng to xem rõ hơn) -->
           <div
             class="relative max-w-2xl mx-auto overflow-hidden rounded-2xl border border-gold-300/50 cursor-pointer group"
             onclick="
@@ -634,7 +626,6 @@
           </p>
         </div>
 
-        <!-- Bố cục lưới Polaroid nghiêng nhẹ -->
         <div
           id="gallery-list"
           class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 items-center reveal"
@@ -757,7 +748,7 @@
       </div>
     </section>
 
-    <!-- 6. SỔ LƯU BÚT (Guestbook / Wishes) -->
+    <!-- 6. SỔ LƯU BÚT -->
     <section id="guestbook" class="py-16 sm:py-24 px-4">
       <div class="max-w-5xl mx-auto reveal">
         <div class="text-center mb-12">
@@ -775,14 +766,13 @@
           </p>
         </div>
 
-        <!-- Danh sách lời chúc dạng thẻ note xinh xắn -->
         <div id="wishes-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <!-- Các thẻ lời chúc sẽ được render bằng JavaScript -->
         </div>
       </div>
     </section>
 
-    <!-- 7. FOOTER NHỎ GỌN, TINH TẾ -->
+    <!-- 7. FOOTER -->
     <footer
       class="bg-navy-900 text-cream-100 py-12 px-4 text-center border-t border-gold-500/30"
     >
@@ -829,7 +819,7 @@
       </div>
     </div>
 
-    <!-- HỘP THÔNG BÁO TÙY CHỈNH (Thay thế alert()) -->
+    <!-- HỘP THÔNG BÁO TÙY CHỈNH (Toast Modal) -->
     <div
       id="toast-modal"
       class="fixed inset-0 z-50 hidden bg-navy-900/50 backdrop-blur-xs flex items-center justify-center p-4"
@@ -929,14 +919,16 @@
         });
         requestAnimationFrame(animatePetals);
       }
+
+      // Gọi các hàm khởi tạo khi trang tải xong (đã sửa sang loadWishesFromSheet)
       window.onload = function () {
         animatePetals();
-        renderWishes();
+        loadWishesFromSheet();
         renderGallery();
       };
 
       // ============================================================
-      // 2. NHẠC NỀN NHẸ NHÀNG
+      // 2. NHẠC NỀN NHẸ NHÀNG (Tự động phát & tương tác đầu tiên)
       // ============================================================
       const bgMusic = document.getElementById("bg-music");
       const musicBtn = document.getElementById("music-toggle");
@@ -965,13 +957,12 @@
             setMusicUI(true);
           })
           .catch(() => {
-            // Bị trình duyệt chặn autoplay -> chờ người dùng tương tác lần đầu
             setMusicUI(false);
           });
       }
 
       function toggleMusic(e) {
-        e.stopPropagation(); // Tránh xung đột với sự kiện click toàn trang
+        e.stopPropagation();
         if (!isPlaying) {
           playMusic();
         } else {
@@ -982,12 +973,10 @@
 
       musicBtn.addEventListener("click", toggleMusic);
 
-      // 1. Thử phát ngay khi tải trang xong
       window.addEventListener("DOMContentLoaded", () => {
         playMusic();
       });
 
-      // 2. Nếu bị chặn, tự động phát ở cú click / chạm / nhấn nút "Mở thiệp ngay" đầu tiên
       const startOnInteraction = () => {
         if (!isPlaying) {
           playMusic();
@@ -1002,9 +991,9 @@
       });
 
       // ============================================================
-      // 3. ĐỒNG HỒ ĐẾM NGƯỢC (Có thể dễ dàng chỉnh sửa ngày tại đây)
+      // 3. ĐỒNG HỒ ĐẾM NGƯỢC (Đã sửa khớp 09/01/2027 11:15 AM)
       // ============================================================
-      const eventDate = new Date("2027-01-10T09:00:00+07:00").getTime();
+      const eventDate = new Date("2027-01-09T11:15:00+07:00").getTime();
 
       function updateCountdown() {
         const now = new Date().getTime();
@@ -1095,7 +1084,7 @@
 
       function updateActiveNav() {
         let currentId = "";
-        const scrollPos = window.scrollY + 180; // Bù trừ chiều cao thanh navbar
+        const scrollPos = window.scrollY + 180;
 
         sections.forEach((section) => {
           const top = section.offsetTop;
@@ -1133,6 +1122,7 @@
         document.getElementById("lightbox-modal").classList.add("hidden");
         document.body.style.overflow = "";
       }
+
       // ============================================================
       // 5B. ALBUM ẢNH POLAROID (Tự động chạy ngang nếu > 4 ảnh)
       // ============================================================
@@ -1177,15 +1167,6 @@
             "Cảm ơn những người bạn tuyệt vời đã cùng đi qua 4 năm CNTT",
           rotateClass: "rotate-3 lg:mt-6",
         },
-        // Khi muốn thêm ảnh mới, chỉ cần thêm object tương tự vào đây:
-        // {
-        //   src: "link-anh-5.jpg",
-        //   fallback: "https://placehold.co/600x750/F7EBD7/1B2D42?text=Ky+Niem+5",
-        //   alt: "Kỷ niệm 5",
-        //   caption: "Chụp cùng hội bạn",
-        //   lightboxCaption: "Chú thích phóng to cho ảnh thứ 5",
-        //   rotateClass: "-rotate-2",
-        // },
       ];
 
       function createPolaroidCard(photo, isMarquee = false) {
@@ -1219,14 +1200,12 @@
         if (!gallery) return;
 
         if (galleryPhotos.length > 4) {
-          // > 4 ảnh: tự động chạy ngang vô tận
           gallery.className = "gallery-marquee-wrapper reveal active";
           const cardsHTML = galleryPhotos
             .map((photo) => createPolaroidCard(photo, true))
             .join("");
           gallery.innerHTML = `<div class="gallery-marquee-track">${cardsHTML}${cardsHTML}</div>`;
         } else {
-          // <= 4 ảnh: giữ nguyên bố cục lưới 4 cột như ban đầu
           gallery.className =
             "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 items-center reveal active";
           gallery.innerHTML = galleryPhotos
@@ -1234,6 +1213,7 @@
             .join("");
         }
       }
+
       // ============================================================
       // 6. THÔNG BÁO TÙY CHỈNH (Toast Modal)
       // ============================================================
@@ -1247,29 +1227,21 @@
       }
 
       // ============================================================
-      // 7. RSVP & SỔ LƯU BÚT (Lưu trữ bằng localStorage)
+      // 7. RSVP & SỔ LƯU BÚT (Lưu & đồng bộ bằng Google Sheets)
       // ============================================================
+      // Thay chuỗi dưới đây bằng Web App URL bạn đã copy từ Google Apps Script
+      const SCRIPT_URL =
+        "https://script.google.com/macros/s/AKfycbwIe4fiS9UokXbLP90zk_A3WgCocTiuYdn3Hll9cpm3NyghzVSKB7ZAtN5ayjIpMGSJAQ/exec";
+
       const defaultWishes = [
         {
           name: "Nhóm bạn thân K22",
           status: "attending",
-          wish: "Cuối cùng ngày này cũng tới rồi! Chúc mừng cô bạn Duyên xinh đẹp của tụi mình tốt nghiệp. Thứ 7 chắc chắn cả nhóm sẽ có mặt từ sớm chụp ảnh cùng Duyên!",
-        },
-        {
-          name: "Gia đình nhỏ",
-          status: "attending",
-          wish: "Ba mẹ và cả nhà rất tự hào về con gái. Chúc con bước sang chặng đường mới luôn bình an, vững vàng và hạnh phúc.",
+          wish: "Cuối cùng ngày này cũng tới rồi! Chúc mừng cô bạn Duyên xinh đẹp của tụi mình tốt nghiệp.",
         },
       ];
 
-      function getWishes() {
-        try {
-          const stored = localStorage.getItem("duyen_grad_wishes");
-          return stored ? JSON.parse(stored) : defaultWishes;
-        } catch (e) {
-          return defaultWishes;
-        }
-      }
+      let cachedWishes = [...defaultWishes];
 
       function escapeHTML(str) {
         return String(str).replace(
@@ -1283,6 +1255,10 @@
               "'": "&#39;",
             })[s],
         );
+      }
+
+      function getWishes() {
+        return cachedWishes;
       }
 
       function createWishCard(item, idx, isMarquee = false) {
@@ -1311,14 +1287,12 @@
         const wishes = getWishes();
 
         if (wishes.length > 3) {
-          // Chế độ chạy ngang vô tận (nhân đôi danh sách để nối vòng mượt)
           list.className = "wishes-marquee-wrapper";
           const cardsHTML = wishes
             .map((item, idx) => createWishCard(item, idx, true))
             .join("");
           list.innerHTML = `<div class="wishes-marquee-track">${cardsHTML}${cardsHTML}</div>`;
         } else {
-          // Từ 3 lời chúc trở xuống: hiển thị lưới tĩnh như ban đầu
           list.className = "grid sm:grid-cols-2 lg:grid-cols-3 gap-6";
           list.innerHTML = wishes
             .map((item, idx) => createWishCard(item, idx, false))
@@ -1326,42 +1300,79 @@
         }
       }
 
+      // 1. Tải toàn bộ lời chúc từ Google Sheets khi mở trang
+      async function loadWishesFromSheet() {
+        try {
+          const res = await fetch(SCRIPT_URL);
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            cachedWishes = data;
+          }
+        } catch (err) {
+          console.log("Chưa tải được từ Sheet, dùng dữ liệu mẫu:", err);
+        }
+        renderWishes();
+      }
+
+      // 2. Gửi RSVP lên Google Sheets (chỉ giữ 1 listener duy nhất)
       document
         .getElementById("rsvp-form")
-        .addEventListener("submit", function (e) {
+        .addEventListener("submit", async function (e) {
           e.preventDefault();
-          const name = document.getElementById("guest-name").value.trim();
-          const status = document.getElementById("guest-status").value;
-          const wish = document.getElementById("guest-wish").value.trim();
+          const submitBtn = this.querySelector('button[type="submit"]');
+          const originalHTML = submitBtn.innerHTML;
 
-          if (!name || !wish) return;
+          const payload = {
+            name: document.getElementById("guest-name").value.trim(),
+            contact: document.getElementById("guest-contact").value.trim(),
+            status: document.getElementById("guest-status").value,
+            count: document.getElementById("guest-count").value || 1,
+            wish: document.getElementById("guest-wish").value.trim(),
+          };
 
-          const wishes = getWishes();
-          wishes.unshift({ name, status, wish });
+          if (!payload.name || !payload.wish) return;
+
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Đang gửi...</span>`;
+
           try {
-            localStorage.setItem("duyen_grad_wishes", JSON.stringify(wishes));
-          } catch (err) {}
-
-          renderWishes();
-          this.reset();
-
-          // Hiệu ứng pháo giấy chúc mừng
-          if (typeof confetti === "function") {
-            confetti({
-              particleCount: 110,
-              spread: 75,
-              origin: { y: 0.65 },
-              colors: ["#C59A3D", "#E6C987", "#1B2D42", "#FDF8EE", "#F4A261"],
+            await fetch(SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
             });
-          }
 
-          showToast(
-            "Cảm ơn bạn rất nhiều!",
-            status === "attending"
-              ? `Duyên rất mong được đón tiếp ${name} tại buổi lễ tốt nghiệp sắp tới!`
-              : `Cảm ơn ${name} đã gửi lời chúc thật ấm áp đến Duyên!`,
-          );
+            cachedWishes.unshift(payload);
+            renderWishes();
+            this.reset();
+
+            if (typeof confetti === "function") {
+              confetti({
+                particleCount: 110,
+                spread: 75,
+                origin: { y: 0.65 },
+                colors: ["#C59A3D", "#E6C987", "#1B2D42", "#FDF8EE", "#F4A261"],
+              });
+            }
+
+            showToast(
+              "Cảm ơn bạn rất nhiều!",
+              payload.status === "attending"
+                ? `Duyên rất mong được đón tiếp ${payload.name} tại buổi lễ tốt nghiệp sắp tới!`
+                : `Cảm ơn ${payload.name} đã gửi lời chúc thật ấm áp đến Duyên!`,
+            );
+          } catch (err) {
+            showToast(
+              "Có lỗi xảy ra",
+              "Không thể gửi lúc này, bạn vui lòng thử lại sau ít phút nhé!",
+            );
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalHTML;
+          }
         });
+
       // ============================================================
       // TỰ ĐỘNG CUỘN LÊN ĐẦU TRANG KHI TẢI LẠI / MỞ TRANG
       // ============================================================
